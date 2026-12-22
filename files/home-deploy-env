@@ -1,0 +1,15 @@
+DB_HOST=10.20.3.11
+DB_PORT=3306
+DB_NAME=aplikasi_portal
+DB_USER=portal_app
+DB_PASSWORD=B3kasi2024!my
+REDIS_HOST=10.20.3.12
+REDIS_PORT=6379
+APP_ENV=production
+APP_TIMEZONE=Asia/Kuala_Lumpur
+APP_LOCALE=ms
+SENTRY_DSN=https://a1b2c3d4@sentry.kl-internal.local/5
+SMTP_HOST=smtp.kl-internal.local
+SMTP_PORT=587
+SMTP_USER=notifikasi@kl-internal.local
+SMTP_PASS=N0tif2024my

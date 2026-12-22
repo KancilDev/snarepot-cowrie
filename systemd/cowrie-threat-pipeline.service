@@ -1,0 +1,15 @@
+[Unit]
+Description=Cowrie threat-intel pipeline (ML severity + ATT&CK + LLM -> STIX/TAXII)
+After=taxii-server.service cowrie.service
+Wants=taxii-server.service
+
+[Service]
+Type=simple
+User=cowrie
+Group=cowrie
+ExecStart=/opt/threat-intel/venv/bin/python /opt/threat-intel/pipeline.py
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

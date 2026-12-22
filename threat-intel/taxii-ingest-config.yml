@@ -1,0 +1,17 @@
+connector:
+  id: 'cowrie-taxii-ingest'
+  name: 'Cowrie TAXII Ingest'
+  type: 'EXTERNAL_IMPORT'
+  scope: ['ipv4-addr', 'indicator', 'url', 'stix']
+  auto: false
+  confidence: 80
+  log_level: 'info'
+
+  taxii_collection_url: 'http://127.0.0.1:5000/cowrie_api/collections/91a7b528-80eb-42ed-a74d-c6fbd5a26116/'
+  taxii_user: 'cowrie_sensor'
+  taxii_pass: 'REPLACE_WITH_TAXII_PASS'
+  interval_sec: 30
+
+opencti:
+  url: 'REPLACE_WITH_OPENCTI_URL'
+  token: 'REPLACE_WITH_WORKER_TOKEN'

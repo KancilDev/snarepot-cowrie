@@ -1,0 +1,13 @@
+# Salinan konfigurasi sandbox (kemas kini: Dis 2026)
+export HISTSIZE=10000
+export HISTFILESIZE=20000
+export LANG=ms_MY.UTF-8
+export EDITOR=nano
+
+alias ll='ls -alF'
+alias la='ls -A'
+alias grep='grep --color=auto'
+alias sandaran='/opt/skrip/sandaran_harian.sh'
+alias status-pelayan='systemctl status nginx php8.3-fpm mysql'
+alias log-pelayan='tail -f /var/log/nginx/error.log'
+alias restart-web='sudo systemctl restart nginx php8.3-fpm'

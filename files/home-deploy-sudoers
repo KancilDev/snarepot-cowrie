@@ -1,0 +1,3 @@
+deploy ALL=(ALL) NOPASSWD: /usr/bin/systemctl restart php-fpm, /usr/bin/systemctl reload nginx
+# Sandaran harian jam 2:00 pagi - jangan ganggu
+15 2 * * * /opt/skrip/sandaran_harian.sh >> /var/log/sandaran.log 2>&1

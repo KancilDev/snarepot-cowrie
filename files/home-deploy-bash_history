@@ -1,0 +1,22 @@
+#!/bin/bash
+# Skrip sandaran harian - Pasukan Infrastruktur ICT
+# Direka oleh: admin.aminah (2024-06-12)
+# NOTA: JANGAN ubah suai tanpa kebenaran ketua pasukan
+
+TARIKH=$(date +%Y%m%d)
+LOG="/var/log/sandaran_${TARIKH}.log"
+DEST="/backup/peti_sandaran"
+
+echo "[$(date)] Mula sandaran harian..." >> "$LOG"
+
+DIRS=("/var/www" "/opt/aplikasi" "/var/lib/mysql" "/home/deploy")
+for d in "${DIRS[@]}"; do
+    if [ -d "$d" ]; then
+        tar -czf "${DEST}/${TARIKH}_$(basename $d).tar.gz" "$d" >> "$LOG" 2>&1
+    fi
+done
+
+# Simpan salinan ke pelayan luar tapak (off-site) di Shah Alam
+rsync -az "${DEST}/" backup-ops@10.20.5.15:/backup/peti_sandaran/ >> "$LOG" 2>&1
+
+echo "[$(date)] Sandaran selesai. Saiz: $(du -sh ${DEST} | cut -f1)" >> "$LOG"

@@ -1,0 +1,19 @@
+[Unit]
+Description=OpenCTI Platform (GraphQL API)
+After=network.target opencti-opensearch.service minio.service rabbitmq-server.service redis-server.service
+Wants=opencti-opensearch.service minio.service
+
+[Service]
+Type=simple
+User=asfandyar
+Group=asfandyar
+WorkingDirectory=/opt/opencti/src/opencti-platform/opencti-graphql
+Environment=NODE_ENV=production
+Environment=NODE_PATH=/opt/opencti/src/opencti-platform/opencti-graphql/build
+Environment=PATH=/home/asfandyar/.nvm/versions/node/v26.13.1/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/asfandyar/.nvm/versions/node/v26.13.1/bin/node --enable-source-maps build/back.mjs
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

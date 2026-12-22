@@ -1,0 +1,16 @@
+[Unit]
+Description=MinIO Object Storage (OpenCTI backend)
+After=network.target
+
+[Service]
+Type=simple
+User=minio
+Group=minio
+# Credentials live in /etc/default/minio.env (mode 600, never committed)
+EnvironmentFile=/etc/default/minio.env
+ExecStart=/usr/local/bin/minio server /var/lib/minio --address 127.0.0.1:9000 --console-address 127.0.0.1:9001
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

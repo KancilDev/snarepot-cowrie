@@ -1,0 +1,26 @@
+# Pengesahan pengguna Cowrie: format user:x:password
+# Kata laluan lemah yang realistik untuk pelayan MY - '!' berarti login berjaya
+root:x:!root
+root:x:!admin
+root:x:!toor
+root:x:!123456
+root:x:!P@ssw0rd
+root:x:*
+backup-ops:x:!backup-ops
+backup-ops:x:!backup123
+backup-ops:x:!Backup@2024
+backup-ops:x:!sandaran01
+backup-ops:x:*
+deploy:x:!deploy
+deploy:x:!deploy123
+deploy:x:!Deploy@2024
+deploy:x:!P@ssw0rd123
+deploy:x:*
+audit:x:!audit
+audit:x:!audit123
+audit:x:!Audit@2025
+audit:x:*
+test:x:!test
+oracle:x:!oracle
+mysql:x:!mysql
+ubuntu:x:!ubuntu

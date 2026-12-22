@@ -1,0 +1,13 @@
+[Unit]
+Description=OpenCTI OpenSearch backend (docker)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/docker start opencti-opensearch
+ExecStop=/usr/bin/docker stop opencti-opensearch
+
+[Install]
+WantedBy=multi-user.target

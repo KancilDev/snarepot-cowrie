@@ -1,0 +1,16 @@
+[Unit]
+Description=OpenCTI TAXII ingestion connector (Cowrie collection)
+After=opencti-platform.service taxii-server.service
+Requires=opencti-platform.service
+
+[Service]
+Type=simple
+User=asfandyar
+Group=asfandyar
+WorkingDirectory=/opt/threat-intel
+ExecStart=/opt/threat-intel/venv/bin/python /opt/threat-intel/taxii_ingest_connector.py
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

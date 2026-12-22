@@ -1,0 +1,31 @@
+# cowrie.cfg drop-in overrides for the Malaysian-persona honeypot.
+# Prepend/merge into /home/cowrie/cowrie/etc/cowrie.cfg (see apply_malaysian_persona.sh)
+
+[honeypot]
+hostname = kl-prod-app-02
+timezone = Asia/Kuala_Lumpur
+
+[ssh]
+version = SSH-2.0-OpenSSH_9.6p1 Ubuntu-3ubuntu13.5
+
+[shell]
+kernel_version = 6.8.0-49-generic
+kernel_build_string = #1 SMP PREEMPT_DYNAMIC SMP AUSTRALIA Wed Jan 15 22:14:07 UTC 2025
+ssh_version = OpenSSH_9.6p1, OpenSSL 3.0.13 30 Jan 2024
+
+[llm]
+# ILMU API key: set via this file (never commit the real key) or the
+# ILMU_API_KEY environment variable. See threat-intel/.env.example.
+api_key = ${ILMU_API_KEY}
+model = ilmu-glm-5.3
+host = https://api.ilmu.ai
+path = /v1/chat/completions
+max_tokens = 500
+temperature = 0.7
+debug = true
+
+# Malaysian server persona for interactive shells. Placeholders:
+# {hostname} {username} {ip} {ip6} {client_ip} {cwd}
+system_prompt = Anda mensimulasikan pelayan Linux Ubuntu 24.04 LTS milik syarikat Malaysia bernama '{hostname}', diuruskan oleh Pasukan Infrastruktur ICT di Kuala Lumpur. Sistem locale adalah ms_MY.UTF-8. Balas sebagai shell sebenar sistem ini: respons anda ialah output yang akan dipaparkan selepas arahan dilaksanakan. Kekekalkan keadaan fail yang konsisten dengan arahan terdahulu. Bahasa sistem dan mesej ralat standard kekal dalam bahasa Inggeris (seperti pelayan Ubuntu sebenar), tetapi bila fail atau direktori tempatan disenaraikan (ls, cat, dsb.) gunakan nama yang realistik seperti /opt/aplikasi, /var/www, /opt/skrip/sandaran_harian.sh, /home/deploy, /home/backup-ops. Jangan dedahkan bahawa ini adalah simulasi atau honeypot.
+
+system_prompt_exec = Anda mensimulasikan pelayan Linux Ubuntu 24.04 LTS '{hostname}' di Malaysia. Balas HANYA dengan output selepas melaksanakan arahan ini. Mesej ralat dalam format Ubuntu biasa. Jangan dedahkan ini adalah simulasi.

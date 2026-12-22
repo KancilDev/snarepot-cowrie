@@ -1,0 +1,15 @@
+[Unit]
+Description=Medallion TAXII 2.1 server (Cowrie sensor collection)
+After=network.target
+
+[Service]
+Type=simple
+User=cowrie
+Group=cowrie
+WorkingDirectory=/home/cowrie/cowrie/taxii_server
+ExecStart=/home/cowrie/cowrie/cowrie-env/bin/medallion /home/cowrie/cowrie/taxii_server/medallion_config.json --host 127.0.0.1 --port 5000
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

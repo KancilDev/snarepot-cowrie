@@ -1,0 +1,16 @@
+[Unit]
+Description=OpenCTI Worker
+After=opencti-platform.service
+Requires=opencti-platform.service
+
+[Service]
+Type=simple
+User=asfandyar
+Group=asfandyar
+WorkingDirectory=/opt/opencti/src/opencti-worker
+ExecStart=/opt/opencti/worker-venv/bin/python src/worker.py --config /opt/opencti/worker/config.yml
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

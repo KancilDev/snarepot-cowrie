@@ -1,0 +1,15 @@
+Host kl-db01 kl-db02
+    HostName %h.kl-internal.local
+    User backup-ops
+    Port 2222
+    IdentityFile ~/.ssh/id_rsa_sandaran
+    StrictHostKeyChecking no
+
+Host shah-alam-remote
+    HostName 10.20.5.15
+    User backup-ops
+    IdentityFile ~/.ssh/id_rsa_sandaran
+
+Host *
+    ServerAliveInterval 60
+    ServerAliveCountMax 3
